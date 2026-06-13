@@ -1,0 +1,14 @@
+[Unit]
+Description=Lvetter OS - NUCLEAR Login Fix (Runs BEFORE LightDM!)
+Before=lightdm.service
+After=systemd-user-sessions.service
+ConditionPathExists=!/etc/lvetter-login-fixed
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/lvetter-fix-login.sh
+ExecStartPost=/bin/touch /etc/lvetter-login-fixed
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

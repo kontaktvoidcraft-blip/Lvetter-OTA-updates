@@ -1,0 +1,170 @@
+
+// =============================================================================
+//  LVETTER OS — Plymouth Boot Splash Script
+//  Animacja: gradient tła + ośmiorniczka + pasek postępu
+// =============================================================================
+
+// ── Stałe kolorów ────────────────────────────────────────────────────────────
+bg_r = 0.051;   bg_g = 0.043;   bg_b = 0.165;   // #0D0B2A
+v_r  = 0.608;   v_g  = 0.349;   v_b  = 0.714;   // #9B59B6 violet
+t_r  = 0.000;   t_g  = 0.808;   t_b  = 0.820;   // #00CED1 teal
+a_r  = 0.498;   a_g  = 1.000;   a_b  = 0.831;   // #7FFFD4 aquamarine
+
+// ── Wymiary ekranu ────────────────────────────────────────────────────────────
+screen_width  = Window.GetWidth();
+screen_height = Window.GetHeight();
+
+// ── Gradient tła ─────────────────────────────────────────────────────────────
+fun DrawBackground() {
+    img = Image(screen_width, screen_height);
+    ctx = img.GetContext();
+    
+    gradient = ctx.CreateLinearGradient(0, 0, 0, screen_height);
+    gradient.AddColorStop(0.0, 0.051, 0.043, 0.165, 1.0);   // #0D0B2A góra
+    gradient.AddColorStop(0.5, 0.102, 0.086, 0.313, 1.0);   // środek
+    gradient.AddColorStop(1.0, 0.125, 0.000, 0.314, 1.0);   // #200050 dół
+    
+    ctx.SetSource(gradient);
+    ctx.Rectangle(0, 0, screen_width, screen_height);
+    ctx.Fill();
+    
+    // Dodaj "gwiazdy" — losowe jasne piksele
+    star_count = 150;
+    for (i = 0; i < star_count; i++) {
+        sx = Math.Random() * screen_width;
+        sy = Math.Random() * screen_height;
+        br = Math.Random() * 0.6 + 0.2;
+        ctx.SetSourceRGBA(br, br * 0.9 + 0.1, 1.0, br);
+        ctx.Arc(sx, sy, 1, 0, 2 * Math.Pi);
+        ctx.Fill();
+    }
+    
+    return img;
+}
+
+// ── Logo i ośmiorniczka ───────────────────────────────────────────────────────
+logo = Image("octopus.png");
+logo_x = screen_width / 2 - logo.GetWidth() / 2;
+logo_y = screen_height / 2 - logo.GetHeight() / 2 - 60;
+
+logo_sprite = Sprite();
+logo_sprite.SetImage(logo);
+logo_sprite.SetX(logo_x);
+logo_sprite.SetY(logo_y);
+logo_sprite.SetZ(100);
+
+// ── Tekst "LVETTER OS" ────────────────────────────────────────────────────────
+title_img = Image.Text("LVETTER OS", v_r, v_g, v_b, 1.0, "Inter Bold 24");
+title_x   = screen_width / 2 - title_img.GetWidth() / 2;
+title_y   = logo_y + logo.GetHeight() + 16;
+
+title_spr = Sprite();
+title_spr.SetImage(title_img);
+title_spr.SetX(title_x);
+title_spr.SetY(title_y);
+title_spr.SetZ(100);
+
+// ── Pasek postępu ─────────────────────────────────────────────────────────────
+progress_bar_w = 320;
+progress_bar_h = 6;
+progress_x     = screen_width / 2 - progress_bar_w / 2;
+progress_y     = title_y + title_img.GetHeight() + 24;
+
+// Tło paska
+bar_bg_img = Image(progress_bar_w, progress_bar_h);
+bar_bg_ctx = bar_bg_img.GetContext();
+bar_bg_ctx.SetSourceRGBA(0.1, 0.08, 0.2, 1.0);
+bar_bg_ctx.Rectangle(0, 0, progress_bar_w, progress_bar_h);
+bar_bg_ctx.Fill();
+
+bar_bg_spr = Sprite();
+bar_bg_spr.SetImage(bar_bg_img);
+bar_bg_spr.SetX(progress_x);
+bar_bg_spr.SetY(progress_y);
+bar_bg_spr.SetZ(99);
+
+// Wypełnienie paska (gradient violet → teal)
+progress_fill_spr = Sprite();
+progress_fill_spr.SetZ(101);
+progress_fill_spr.SetX(progress_x);
+progress_fill_spr.SetY(progress_y);
+
+// Etykieta statusu
+status_spr = Sprite();
+status_spr.SetZ(102);
+
+// ── Animacja logo (pulsowanie) ────────────────────────────────────────────────
+anim_frame = 0;
+
+// ── Funkcje callbacków Plymouth ──────────────────────────────────────────────
+
+// Rysuj tło raz
+bg_img = DrawBackground();
+bg_spr = Sprite();
+bg_spr.SetImage(bg_img);
+bg_spr.SetX(0);
+bg_spr.SetY(0);
+bg_spr.SetZ(0);
+
+fun refresh_callback() {
+    anim_frame++;
+    
+    // Pulsowanie logo (sinus 0.95..1.05)
+    scale = 1.0 + Math.Sin(anim_frame * 0.05) * 0.03;
+    
+    // Migotanie poświaty turkusowej pod logo
+    glow_alpha = (Math.Sin(anim_frame * 0.08) + 1.0) / 2.0 * 0.3;
+    // (uproszczone - pełna implementacja wymagałaby bloom shader)
+    
+    logo_sprite.SetOpacity(0.85 + Math.Sin(anim_frame * 0.04) * 0.15);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+// ── Aktualizacja paska postępu ────────────────────────────────────────────────
+fun progress_callback(time, progress) {
+    fill_w = Math.Floor(progress_bar_w * progress);
+    if (fill_w < 2) { fill_w = 2; }
+    
+    fill_img = Image(fill_w, progress_bar_h);
+    fill_ctx = fill_img.GetContext();
+    
+    // Gradient violet → teal
+    grad = fill_ctx.CreateLinearGradient(0, 0, fill_w, 0);
+    grad.AddColorStop(0.0, v_r, v_g, v_b, 1.0);
+    grad.AddColorStop(1.0, t_r, t_g, t_b, 1.0);
+    fill_ctx.SetSource(grad);
+    fill_ctx.Rectangle(0, 0, fill_w, progress_bar_h);
+    fill_ctx.Fill();
+    
+    // Blask na końcu paska
+    if (fill_w > 6) {
+        fill_ctx.SetSourceRGBA(1.0, 1.0, 1.0, 0.6);
+        fill_ctx.Arc(fill_w - 3, progress_bar_h / 2, 3, 0, 2 * Math.Pi);
+        fill_ctx.Fill();
+    }
+    
+    progress_fill_spr.SetImage(fill_img);
+}
+
+Plymouth.SetBootProgressFunction(progress_callback);
+
+// ── Komunikaty statusu ────────────────────────────────────────────────────────
+fun message_callback(msg) {
+    txt = Image.Text(msg, a_r, a_g, a_b, 0.8, "Inter 10");
+    status_spr.SetImage(txt);
+    status_spr.SetX(screen_width / 2 - txt.GetWidth() / 2);
+    status_spr.SetY(progress_y + progress_bar_h + 16);
+}
+
+Plymouth.SetMessageFunction(message_callback);
+
+// ── Ekran hasła (szyfrowanie dysku) ──────────────────────────────────────────
+fun password_callback(prompt, stars) {
+    prompt_img = Image.Text(prompt, t_r, t_g, t_b, 1.0, "Inter Bold 12");
+    status_spr.SetImage(prompt_img);
+    status_spr.SetX(screen_width / 2 - prompt_img.GetWidth() / 2);
+    status_spr.SetY(progress_y + 30);
+}
+
+Plymouth.SetDisplayPasswordFunction(password_callback);

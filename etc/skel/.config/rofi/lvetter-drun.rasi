@@ -1,0 +1,82 @@
+* {
+    font: "Inter 10";
+    bg: #202020F2;
+    bg-light: #303030;
+    fg: #FFFFFF;
+    fg-dim: #A0A0A0;
+    accent: #0078D7;
+    transparent: rgba(0,0,0,0);
+}
+
+window {
+    background-color: @bg;
+    border-radius: 12px;
+    width: 640px;
+    location: south;
+    anchor: south;
+    y-offset: -85px;
+    padding: 20px;
+    border: 1px;
+    border-color: #404040;
+}
+
+mainbox {
+    background-color: @transparent;
+    spacing: 20px;
+}
+
+inputbar {
+    background-color: @bg-light;
+    border-radius: 20px;
+    padding: 10px 15px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @fg-dim;
+    font: "Inter 12";
+}
+
+entry {
+    placeholder: "Wyszukaj aplikacje, ustawienia i dokumenty";
+    placeholder-color: @fg-dim;
+    text-color: @fg;
+    background-color: @transparent;
+}
+
+listview {
+    background-color: @transparent;
+    columns: 6;
+    lines: 4;
+    spacing: 15px;
+    flow: horizontal;
+    scrollbar: false;
+}
+
+element {
+    orientation: vertical;
+    padding: 10px 5px;
+    border-radius: 8px;
+    background-color: @transparent;
+}
+
+element hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+element selected {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+element-icon {
+    size: 32px;
+    horizontal-align: 0.5;
+    background-color: @transparent;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color: @fg;
+    background-color: @transparent;
+    font: "Inter 9";
+}

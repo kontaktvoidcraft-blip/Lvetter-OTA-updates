@@ -1,0 +1,349 @@
+/* =============================================================================
+ *  LVETTER OS — Motyw GTK3 (Liquid Glass)
+ *  Apple-style frosted glass + fiolet/turkus akcenty
+ * ============================================================================= */
+
+/* ── Liquid Glass — zmienne ──────────────────────────────────── */
+@define-color bg_dark       rgba(13, 11, 42, 0.92);
+@define-color bg_medium     rgba(26, 22, 64, 0.72);
+@define-color bg_light      rgba(37, 32, 96, 0.65);
+@define-color glass_border  rgba(255, 255, 255, 0.12);
+@define-color glass_shine    rgba(255, 255, 255, 0.08);
+@define-color violet_deep   #6A0DAD;
+@define-color violet        #9B59B6;
+@define-color violet_light  #B07FCC;
+@define-color teal          #00CED1;
+@define-color teal_dark     #009EA0;
+@define-color teal_light    #7FFFD4;
+@define-color text_main     #F0F0FF;
+@define-color text_dim      rgba(232, 232, 255, 0.55);
+@define-color text_bright   #FFFFFF;
+@define-color accent_glow   rgba(0, 206, 209, 0.35);
+@define-color danger        #E74C3C;
+@define-color success       #2ECC71;
+@define-color border_subtle rgba(155, 89, 182, 0.30);
+
+* {
+    outline-color: @teal;
+    outline-width: 1px;
+    -gtk-outline-radius: 6px;
+}
+
+/* ── Okna — liquid glass ─────────────────────────────────────── */
+window, .window {
+    background-color: @bg_medium;
+    color: @text_main;
+    border-radius: 14px;
+}
+
+.titlebar, headerbar {
+    background: linear-gradient(
+        180deg,
+        rgba(37, 32, 96, 0.85) 0%,
+        rgba(26, 22, 64, 0.75) 100%
+    );
+    color: @text_bright;
+    border-bottom: 1px solid @glass_border;
+    padding: 6px 14px;
+    border-radius: 14px 14px 0 0;
+    min-height: 38px;
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 @glass_shine;
+}
+
+.titlebar .title {
+    font-family: "Inter";
+    font-weight: 600;
+    font-size: 13px;
+    color: @text_bright;
+}
+
+.titlebar button.titlebutton {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid @glass_border;
+    border-radius: 50%;
+    padding: 4px;
+    color: @text_dim;
+    min-width: 22px;
+    min-height: 22px;
+    transition: all 200ms ease;
+    box-shadow: inset 0 1px 0 @glass_shine;
+}
+
+.titlebar button.titlebutton:hover {
+    background-color: rgba(155, 89, 182, 0.45);
+    border-color: rgba(0, 206, 209, 0.40);
+    color: @text_bright;
+}
+
+.titlebar button.titlebutton.close:hover {
+    background-color: @danger;
+    border-color: @danger;
+}
+
+/* ── Przyciski — glass pills ─────────────────────────────────── */
+button {
+    background: linear-gradient(
+        180deg,
+        rgba(37, 32, 96, 0.70) 0%,
+        rgba(26, 22, 64, 0.60) 100%
+    );
+    color: @text_main;
+    border: 1px solid @glass_border;
+    border-radius: 10px;
+    padding: 7px 16px;
+    font-family: "Inter";
+    font-size: 12px;
+    transition: all 200ms ease;
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 @glass_shine;
+}
+
+button:hover {
+    background: linear-gradient(
+        180deg,
+        rgba(106, 13, 173, 0.55) 0%,
+        rgba(37, 32, 96, 0.65) 100%
+    );
+    border-color: rgba(0, 206, 209, 0.40);
+    color: @text_bright;
+    box-shadow:
+        0 4px 16px rgba(0, 206, 209, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+button:active {
+    background: rgba(106, 13, 173, 0.70);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.40);
+}
+
+button.suggested-action {
+    background: linear-gradient(180deg, rgba(0, 206, 209, 0.85) 0%, rgba(0, 158, 160, 0.75) 100%);
+    color: @bg_dark;
+    font-weight: 700;
+    border-color: rgba(0, 206, 209, 0.60);
+}
+
+button.suggested-action:hover {
+    background: @teal_light;
+    box-shadow: 0 0 20px @accent_glow;
+}
+
+button.destructive-action {
+    background: linear-gradient(180deg, rgba(231, 76, 60, 0.85) 0%, rgba(192, 57, 43, 0.75) 100%);
+    color: white;
+    border-color: rgba(231, 76, 60, 0.60);
+}
+
+/* ── Pola tekstowe — glass input ─────────────────────────────── */
+entry {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: @text_main;
+    border: 1px solid @glass_border;
+    border-radius: 10px;
+    padding: 7px 12px;
+    caret-color: @teal;
+    transition: border-color 200ms, box-shadow 200ms;
+    box-shadow: inset 0 1px 0 @glass_shine;
+}
+
+entry:focus {
+    border-color: rgba(0, 206, 209, 0.55);
+    background-color: rgba(255, 255, 255, 0.10);
+    box-shadow:
+        0 0 0 2px rgba(0, 206, 209, 0.20),
+        inset 0 1px 0 @glass_shine;
+}
+
+entry:hover {
+    border-color: rgba(155, 89, 182, 0.45);
+}
+
+/* ── Listy ───────────────────────────────────────────────────── */
+treeview {
+    background-color: rgba(26, 22, 64, 0.50);
+    color: @text_main;
+    border-radius: 10px;
+}
+
+treeview:selected {
+    background-color: rgba(106, 13, 173, 0.55);
+    color: @text_bright;
+}
+
+treeview:hover {
+    background-color: rgba(37, 32, 96, 0.45);
+}
+
+/* ── Menu — frosted dropdown ───────────────────────────────────── */
+menu, .menu, popover {
+    background-color: rgba(26, 22, 64, 0.82);
+    color: @text_main;
+    border: 1px solid @glass_border;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 @glass_shine;
+}
+
+menuitem {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-family: "Inter";
+    font-size: 12px;
+    transition: background-color 150ms;
+}
+
+menuitem:hover, menuitem:focus {
+    background-color: rgba(106, 13, 173, 0.45);
+    color: @text_bright;
+}
+
+menu separator {
+    background-color: @glass_border;
+    margin: 5px 10px;
+    min-height: 1px;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+scrollbar {
+    background-color: transparent;
+    border: none;
+}
+
+scrollbar slider {
+    background-color: rgba(155, 89, 182, 0.50);
+    border-radius: 10px;
+    min-width: 6px;
+    min-height: 6px;
+    margin: 2px;
+    transition: background-color 150ms;
+}
+
+scrollbar slider:hover {
+    background-color: rgba(0, 206, 209, 0.70);
+}
+
+/* ── Notebook ──────────────────────────────────────────────────── */
+notebook header {
+    background-color: rgba(26, 22, 64, 0.60);
+    border-bottom: 1px solid @glass_border;
+    padding: 0 10px;
+}
+
+notebook header tab {
+    padding: 9px 18px;
+    color: @text_dim;
+    font-family: "Inter";
+    border-radius: 8px 8px 0 0;
+    transition: all 150ms;
+}
+
+notebook header tab:checked {
+    background-color: rgba(13, 11, 42, 0.70);
+    color: @teal;
+    border-bottom: 2px solid @teal;
+}
+
+notebook header tab:hover {
+    color: @text_bright;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ── Checkboxy ─────────────────────────────────────────────────── */
+checkbutton check, radiobutton radio {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid @glass_border;
+    border-radius: 4px;
+    min-width: 16px;
+    min-height: 16px;
+    transition: all 150ms;
+}
+
+checkbutton check:checked, radiobutton radio:checked {
+    background-color: rgba(155, 89, 182, 0.70);
+    border-color: rgba(0, 206, 209, 0.50);
+    color: white;
+}
+
+/* ── Suwaki ────────────────────────────────────────────────────── */
+scale trough {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    min-height: 5px;
+    border: 1px solid @glass_border;
+}
+
+scale highlight {
+    background: linear-gradient(90deg, rgba(155, 89, 182, 0.80) 0%, rgba(0, 206, 209, 0.80) 100%);
+    border-radius: 10px;
+}
+
+scale slider {
+    background-color: @text_bright;
+    border-radius: 50%;
+    border: 2px solid rgba(155, 89, 182, 0.60);
+    min-width: 16px;
+    min-height: 16px;
+    box-shadow: 0 2px 8px rgba(155, 89, 182, 0.40);
+    transition: all 150ms;
+}
+
+scale slider:hover {
+    border-color: @teal;
+    box-shadow: 0 0 12px @accent_glow;
+}
+
+/* ── Progressbar ───────────────────────────────────────────────── */
+progressbar trough {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    min-height: 6px;
+}
+
+progressbar progress {
+    background: linear-gradient(90deg, rgba(106, 13, 173, 0.85) 0%, rgba(0, 206, 209, 0.85) 100%);
+    border-radius: 10px;
+    box-shadow: 0 0 10px @accent_glow;
+}
+
+/* ── Tooltip — glass bubble ────────────────────────────────────── */
+tooltip {
+    background-color: rgba(37, 32, 96, 0.88);
+    color: @text_bright;
+    border: 1px solid rgba(0, 206, 209, 0.35);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-family: "Inter";
+    font-size: 11px;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 @glass_shine;
+}
+
+/* ── Statusbar ─────────────────────────────────────────────────── */
+statusbar {
+    background-color: rgba(26, 22, 64, 0.60);
+    color: @text_dim;
+    border-top: 1px solid @glass_border;
+    font-size: 11px;
+}
+
+.header-bar-title {
+    color: @teal;
+    font-weight: 700;
+}
+
+/* ── Thunar ────────────────────────────────────────────────────── */
+.sidebar {
+    background-color: rgba(26, 22, 64, 0.55);
+    border-right: 1px solid @glass_border;
+}
+
+.sidebar row:selected {
+    background-color: rgba(106, 13, 173, 0.45);
+    color: @text_bright;
+}

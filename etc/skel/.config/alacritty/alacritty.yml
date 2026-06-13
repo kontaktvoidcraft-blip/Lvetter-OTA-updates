@@ -1,0 +1,89 @@
+colors:
+  primary:
+    background: '#0D0B2A'
+    foreground: '#E8E8FF'
+  normal:
+    black:   '#1A1640'
+    red:     '#E74C3C'
+    green:   '#2ECC71'
+    yellow:  '#F1C40F'
+    blue:    '#3498DB'
+    magenta: '#9B59B6'
+    cyan:    '#00CED1'
+    white:   '#E8E8FF'
+  bright:
+    black:   '#252060'
+    red:     '#FF6B6B'
+    green:   '#7FFFD4'
+    yellow:  '#FFD700'
+    blue:    '#74B9FF'
+    magenta: '#B07FCC'
+    cyan:    '#7FFFD4'
+    white:   '#FFFFFF'
+  selection:
+    background: '#6A0DAD'
+    text: '#FFFFFF'
+  cursor:
+    cursor: '#00CED1'
+    text:   '#0D0B2A'
+
+window:
+  padding:
+    x: 14
+    y: 12
+  decorations: None
+  opacity: 0.78
+  blur: true
+  title: "Lvetter Terminal"
+  dynamic_title: true
+  class:
+    instance: Alacritty
+    general: Alacritty
+
+scrolling:
+  history: 10000
+  multiplier: 3
+
+font:
+  normal:
+    family: "JetBrains Mono"
+    style: Regular
+  bold:
+    family: "JetBrains Mono"
+    style: Bold
+  italic:
+    family: "JetBrains Mono"
+    style: Italic
+  size: 12.0
+  offset:
+    x: 0
+    y: 1
+  glyph_offset:
+    x: 0
+    y: 0
+
+cursor:
+  style:
+    shape: Beam
+    blinking: On
+  blink_interval: 500
+  thickness: 0.15
+
+bell:
+  animation: EaseOutExpo
+  duration: 0
+  color: '#9B59B6'
+
+mouse:
+  hide_when_typing: true
+
+key_bindings:
+  - { key: V,        mods: Control|Shift, action: Paste             }
+  - { key: C,        mods: Control|Shift, action: Copy              }
+  - { key: Insert,   mods: Shift,         action: PasteSelection    }
+  - { key: Key0,     mods: Control,       action: ResetFontSize     }
+  - { key: Equals,   mods: Control,       action: IncreaseFontSize  }
+  - { key: Minus,    mods: Control,       action: DecreaseFontSize  }
+  - { key: Return,   mods: Alt,           action: ToggleFullscreen  }
+  # Nowe zakładki
+  - { key: T,        mods: Control|Shift, action: SpawnNewInstance  }

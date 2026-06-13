@@ -1,0 +1,102 @@
+/* =============================================================================
+   LVETTER OS — Rofi Launcher (Liquid Glass)
+   Frosted glass — wymaga picom blur w tle
+============================================================================= */
+
+* {
+    /* Windows 11 style palette */
+    glass-bg:       rgba(32, 32, 32, 0.95);
+    glass-bg-light: rgba(43, 43, 43, 0.85);
+    glass-border:   rgba(80, 80, 80, 0.5);
+    glass-glow:     rgba(106, 13, 173, 0.4);
+    violet:         #9B59B6;
+    violet-deep:    #6A0DAD;
+    teal:           #00CED1;
+    text-main:      #FFFFFF;
+    text-dim:       #A0A0A0;
+
+    background-color: transparent;
+    text-color:       @text-main;
+    font:             "Inter 10";
+}
+
+window {
+    location:         south;
+    anchor:           south;
+    y-offset:         -70px;
+    width:            640px;
+    padding:          24px;
+    border-radius:    16px;
+    border:           1px;
+    border-color:     @glass-border;
+    background-color: @glass-bg;
+}
+
+mainbox {
+    spacing:  20px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding:          10px 16px;
+    spacing:          10px;
+    border-radius:    24px;
+    border:           1px;
+    border-color:     @glass-border;
+    background-color: @glass-bg-light;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @teal;
+    font:       "Inter Bold 12";
+}
+
+entry {
+    placeholder:       "Wyszukaj aplikację...";
+    placeholder-color: @text-dim;
+    text-color:        @text-main;
+}
+
+listview {
+    lines:        4;
+    columns:      5;
+    spacing:      10px;
+    scrollbar:    false;
+    fixed-height: false;
+    flow:         horizontal;
+}
+
+element {
+    orientation:   vertical;
+    padding:       15px 10px;
+    border-radius: 12px;
+    spacing:       10px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       @text-main;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @text-main;
+}
+
+element selected.normal {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-color:       #FFFFFF;
+    border-radius:    8px;
+}
+
+element-icon {
+    size: 48px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    font: "Inter 10";
+}

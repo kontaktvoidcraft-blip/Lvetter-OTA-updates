@@ -1,0 +1,60 @@
+* {
+    font: "Inter 11";
+    bg: #202020EE;
+    fg: #FFFFFF;
+    accent: #0078D7;
+    transparent: rgba(0,0,0,0);
+}
+
+window {
+    background-color: @transparent;
+    width: 900px;
+    location: center;
+    anchor: center;
+}
+
+mainbox {
+    background-color: @transparent;
+    spacing: 15px;
+}
+
+inputbar {
+    enabled: false; /* W Windows 10 Alt-Tab nie ma wyszukiwarki */
+}
+
+listview {
+    background-color: @bg;
+    columns: 4;
+    lines: 2;
+    spacing: 20px;
+    padding: 30px;
+    border-radius: 4px;
+    flow: horizontal;
+    scrollbar: false;
+}
+
+element {
+    orientation: vertical;
+    padding: 15px;
+    border-radius: 4px;
+    background-color: rgba(255,255,255,0.02);
+}
+
+element selected {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px;
+    border-color: @accent;
+}
+
+element-icon {
+    size: 128px;
+    horizontal-align: 0.5;
+    background-color: @transparent;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color: @fg;
+    background-color: @transparent;
+    margin: 10px 0 0 0;
+}

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Lvetter OS
+Description=Lvetter OS Boot Splash - Purple Octopus Theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/lvetter
+ScriptFile=/usr/share/plymouth/themes/lvetter/lvetter.script

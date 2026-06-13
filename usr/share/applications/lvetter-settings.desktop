@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Ustawienia Lvetter OS
+Comment=Zmień wygląd, przezroczystość i animacje systemu
+Exec=python3 /usr/local/bin/lvetter-settings.py
+Icon=/usr/share/lvetter/logo.jpg
+Terminal=false
+Type=Application
+Categories=Settings;System;
